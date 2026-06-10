@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro Cliente DynamoDB</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="toolbar">
+        <div>
+          <h1>Cadastro Cliente</h1>
+          <p>DynamoDB Local com consultas por PK, segmento e data de atualizacao.</p>
+        </div>
+        <button id="loadSamples" type="button">Listar exemplos</button>
+      </section>
+
+      <section class="queries">
+        <form class="query-panel" data-query="id">
+          <h2>Buscar por ID_CLIENTE</h2>
+          <label for="idCliente">ID_CLIENTE</label>
+          <div class="row">
+            <input id="idCliente" name="idCliente" value="CLI#001" required />
+            <button type="submit">Consultar</button>
+          </div>
+        </form>
+
+        <form class="query-panel" data-query="segmento">
+          <h2>Buscar por segmento</h2>
+          <label for="segmento">Segmento</label>
+          <div class="row">
+            <select id="segmento" name="segmento">
+              <option value="varejo">varejo</option>
+              <option value="alta_renda">alta_renda</option>
+              <option value="empresarial">empresarial</option>
+              <option value="publico">publico</option>
+              <option value="digital">digital</option>
+            </select>
+            <button type="submit">Consultar</button>
+          </div>
+        </form>
+
+        <form class="query-panel" data-query="data">
+          <h2>Buscar por data_atualizacao</h2>
+          <label for="dataAtualizacao">Data</label>
+          <div class="row">
+            <input id="dataAtualizacao" name="dataAtualizacao" type="date" value="2026-01-02" required />
+            <button type="submit">Consultar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results">
+        <div class="results-header">
+          <h2>Resultado</h2>
+          <span id="status">Pronto</span>
+        </div>
+        <pre id="output">Clique em uma consulta para ver os dados.</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
